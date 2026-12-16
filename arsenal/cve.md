@@ -61,9 +61,9 @@ The agent has web access; the engines don't. Two blind spots, three checks — a
 
 ## End-of-life runtime and framework
 
-The engines flag *known CVEs against the current version*; they do not flag that a version is **past end-of-life and will never receive another patch**. An EOL Rails or Ruby with a clean bundler-audit today is still a standing critical risk — the next CVE (like the March 2026 Rails path-traversal/XSS/DoS fixes) simply won't be backported. Auditors treat EOL as a critical compliance finding (PCI DSS, HIPAA).
+The engines flag *known CVEs against the current version*; they do not flag that a version is **past end-of-life and will never receive another patch**. An EOL Rails or Ruby with a clean bundler-audit today is still a standing critical risk — the next CVE (like the March 2026 Rails path-traversal/XSS/DoS fixes, or the 21 advisories fixed in Rails 8.1.4.1 in November 2026) simply won't be backported. Auditors treat EOL as a critical compliance finding (PCI DSS, HIPAA).
 
-Check both clocks independently (the "dual EOL" problem) — Ruby from `.ruby-version`/`Gemfile`, Rails from `Gemfile.lock`. EOL dates move, so verify against current support status (endoflife.date, the Rails maintenance policy) when online rather than trusting a hardcoded table. Snapshot as of 2026 for reference: **Ruby** ≤3.1 EOL, 3.2 EOL March 2026, 3.3–3.4 supported; **Rails** ≤7.1 EOL, 7.2 security-only until Aug 2026, 8.0 supported. Report an EOL runtime/framework as confirmed-critical with the concrete remedy: the nearest supported upgrade target.
+Check both clocks independently (the "dual EOL" problem) — Ruby from `.ruby-version`/`Gemfile`, Rails from `Gemfile.lock`. EOL dates move, so verify against current support status (endoflife.date, the Rails maintenance policy) when online rather than trusting a hardcoded table. Snapshot as of December 2026 for reference: **Ruby** ≤3.2 EOL (3.2 in April 2026), 3.3 EOL March 2027, 3.4 and 4.0 supported; **Rails** ≤8.0 EOL (7.2 in August 2026, 8.0 in November 2026 — 8.0.5.2 was its last patch), 8.1 security-only until October 2027. An app on Rails 8.0 today is EOL *and* has a short runway: report both. Report an EOL runtime/framework as confirmed-critical with the concrete remedy: the nearest supported upgrade target.
 
 ```text
 # Problem — the clock the engines DON'T flag: a runtime past end-of-life
@@ -71,7 +71,7 @@ ruby 3.1.x   →   EOL: no future security patch will ever be backported
 # bundler-audit can be clean today and this is still a standing critical risk —
 # the next Ruby/Rails CVE simply won't reach this version.
 
-# Fix — plan the upgrade to a supported line (Ruby 3.3+, a maintained Rails)
+# Fix — plan the upgrade to a supported line (Ruby 3.4+, Rails 8.1)
 ```
 
 ## Reporting
