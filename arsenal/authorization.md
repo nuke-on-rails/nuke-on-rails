@@ -113,6 +113,12 @@ Apply it to every controller that touches user-owned or money-related data, plus
   User.new(JSON.parse(params[:user]))    # Problem — bypasses permit; mass assignment reopened
   params.expect(user: [:name, :email])   # Fix (Rails 8) — type-safe allowlist
   ```
+- **Strong-parameters bypassed by the params object's own escape hatches** — `params.to_unsafe_h`, `params[:user].as_json`, `params.to_h { … }` built by hand, or the return value of `params.each_key { … }` (before Rails 8.1.4.1 it returned the inner Hash, which mass assignment doesn't check: [GHSA-wm3x-v3qw-4jh3](https://github.com/rails/rails/security/advisories/GHSA-wm3x-v3qw-4jh3)). Each hands `.new`/`.update` a plain Hash with every key the client sent. Common where params are "normalized" before saving.
+
+  ```ruby
+  @user.update(params[:user].as_json)                    # Problem — every client key, permitted or not
+  @user.update(params.expect(user: [:name, :email]))     # Fix — normalize after the allowlist, never before
+  ```
 
 **Structural signals that raise suspicion:**
 
